@@ -359,6 +359,12 @@ const isHtmlTag = (token: Token): boolean => {
 }
 
 const getHtmlTagSide = (token: Token): MarkSideType | undefined => {
+  if (
+    token.type === HyperTokenType.HYPER_CONTENT &&
+    token.value.match(/^\[\^[^\]]+\]$/)
+  ) {
+    return MarkSideType.RIGHT
+  }
   if (!isHtmlTag(token)) {
     return
   }

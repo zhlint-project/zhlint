@@ -453,6 +453,10 @@ export const getHyperContentType = (content: string): HyperTokenType => {
     // Usually it's other HTML tags.
     return HyperTokenType.HYPER_CONTENT
   }
+  if (content.match(/^\[\^[^\]]+\]$/)) {
+    // Markdown footnote reference: [^1]
+    return HyperTokenType.HYPER_CONTENT
+  }
   // Usually it's `...`.
   return HyperTokenType.CODE_CONTENT
 }

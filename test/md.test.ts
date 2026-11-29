@@ -318,4 +318,39 @@ describe('markdown lint', () => {
       '- [`<KeepAlive>` API 参考](/api/built-in-components.html#keepalive)'
     )
   })
+  test('[md] gfm footnote reference', () => {
+    expect(
+      getOutput(
+        '得到的网页结果很准确，比 marker 好[^exclude-scan]。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件。'
+      )
+    ).toBe(
+      '得到的网页结果很准确，比 marker 好[^exclude-scan]。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件。'
+    )
+    expect(
+      getOutput(
+        '得到的网页结果很准确，比 marker 好 [^exclude-scan] 。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件。'
+      )
+    ).toBe(
+      '得到的网页结果很准确，比 marker 好[^exclude-scan]。\n\n[^exclude-scan]: 我看的 PDF 不是扫描件。'
+    )
+  })
+})
+
+describe('parser error positions', () => {
+  test('[md] quotation errors report file-absolute indexes', () => {
+    // reversed quotation marks in the second paragraph:
+    // a stray ” without an opening “, then a “ that never closes
+    const text = '第一段没有问题。\n\n说：”给我配一张图“，写上。\n'
+    const output = run(text, options)
+    const messages = output.validations
+      .filter((v) => v.message.startsWith('引号未'))
+      .map((v) => ({
+        index: v.index,
+        message: v.message
+      }))
+    expect(messages).toEqual([
+      { index: text.indexOf('”'), message: '引号未匹配' },
+      { index: text.indexOf('“'), message: '引号未闭合' }
+    ])
+  })
 })

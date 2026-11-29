@@ -102,7 +102,12 @@ const lint = (str: string, normalizedOptions: NormalizedOptions): Result => {
       }
 
       const result = toMutableResult(parse(value, marks), rules)
-      parserErrors.push(...result.errors)
+      parserErrors.push(
+        ...result.errors.map((error) => ({
+          ...error,
+          index: error.index + start
+        }))
+      )
 
       const ignoredMarks = findIgnoredMarks(
         value,
