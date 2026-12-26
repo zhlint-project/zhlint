@@ -301,6 +301,11 @@ describe('markdown lint', () => {
       )
     ).toBe('XXXX\n{% raw %}XXX{% endraw %}\n{% raw %}XXX{% endraw %}\n### XXXX')
   })
+  test('[md] link with empty text', () => {
+    expect(getOutput('[](如日志行、节点名字符串列表)\n\n中文abc')).toBe(
+      '[](如日志行、节点名字符串列表)\n\n中文 abc'
+    )
+  })
   test('[md] space before link', () => {
     expect(
       getOutput('为了替换 `双向` 指令，见 [示例](#双向过滤器-替换)。')

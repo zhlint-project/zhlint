@@ -142,7 +142,7 @@ const processBlockMark = (blockMark: BlockMark, str: string): void => {
     const startOffset = inline.position.start.offset || 0
     const endOffset = inline.position.end.offset || 0
 
-    if (isInlineRaw(inline)) {
+    if (isInlineRaw(inline) || inline.children.length === 0) {
       const mark: Mark = {
         type: MarkType.RAW,
         // TODO: typeof RawMark.meta
